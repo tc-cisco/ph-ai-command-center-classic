@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
-import { Avatar, Appheader, Button, Brandvisual, Searchfield, Divider, Badge, Toggle, Text } from '@momentum-design/components/react'
+import { Avatar, Appheader, Button, Brandvisual, Divider, Badge, Toggle, Text } from '@momentum-design/components/react'
+import { useLeftSection } from '../../contexts/LeftSectionContext'
 import './header.css';
 
 interface HeaderProps {
@@ -10,9 +11,11 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({setIsSideNavExpanded, theme, setTheme}: HeaderProps) => {
+  const { setIsLeftSectionVisible } = useLeftSection();
 
   const handleSideNavToggle = () => {
     setIsSideNavExpanded((prevState: boolean) => !prevState);
+    setIsLeftSectionVisible((prevState: boolean) => !prevState);
   };  
 
   const checked = theme === 'dark' ? true : false;
@@ -27,10 +30,18 @@ const Header: React.FC<HeaderProps> = ({setIsSideNavExpanded, theme, setTheme}: 
       <Appheader className="header">
         <div slot="leading" className="leadingSlot">
           <Button variant="tertiary" size={32} prefixIcon="list-menu-bold" aria-label="icon button" onClick={handleSideNavToggle}></Button>
-          <Brandvisual name={`momentum-design-logo-${theme}-bw-horizontal`} className='brandLogo'></Brandvisual>
-        </div>
-        <div slot="center">
-          <Searchfield className="searchfield" placeholder='Search'></Searchfield>
+          <div className='brandLogo'>
+            <img 
+              src="https://raw.githubusercontent.com/momentum-design/momentum-design/main/packages/assets/brand-visuals/src/logos/webex-suite-wordmark-light-partner-hub.svg" 
+              alt="Partner Hub" 
+              className="brand-logo-light"
+            />
+            <img 
+              src="https://raw.githubusercontent.com/momentum-design/momentum-design/main/packages/assets/brand-visuals/src/logos/webex-suite-wordmark-dark-partner-hub.svg" 
+              alt="Partner Hub" 
+              className="brand-logo-dark"
+            />
+          </div>
         </div>
         <div slot="trailing" className="trailingSlot">
           <Text>{theme === "dark" ? "Dark" : "Light"}</Text>

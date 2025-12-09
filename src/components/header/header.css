@@ -9,8 +9,32 @@
 }
 
 .brandLogo {
-    height: 2rem;
-    width: auto;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.brandLogo img {
+    max-height: 32px;
+    object-fit: contain;
+}
+
+/* Light mode - show light logo, hide dark logo */
+.brand-logo-light {
+    display: block;
+}
+
+.brand-logo-dark {
+    display: none;
+}
+
+/* Dark mode - show dark logo, hide light logo */
+.mds-theme-stable-darkWebex .brand-logo-light {
+    display: none;
+}
+
+.mds-theme-stable-darkWebex .brand-logo-dark {
+    display: block;
 }
 
 .assistantButton {
